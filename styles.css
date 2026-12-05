@@ -83,6 +83,10 @@ h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
 .nav-actions { gap: 9px; }
 .button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: .7em; min-height: 49px; padding: 10px 19px; border: 1px solid transparent; border-radius: 12px; font-size: .91rem; font-weight: 730; text-align: center; line-height: 1.2; transition: background .16s, color .16s, border-color .16s, box-shadow .16s; }
 .button.small { min-height: 39px; padding-inline: 13px; font-size: .81rem; }
+.arrow-ne { display: inline-block; position: relative; flex: none; inline-size: .85em; block-size: .85em; vertical-align: -.06em; }
+.arrow-ne::before, .arrow-ne::after { content: ""; position: absolute; }
+.arrow-ne::before { top: 46%; left: 6%; width: 89%; height: 1.5px; background: currentColor; transform: rotate(-45deg); }
+.arrow-ne::after { inset: 8% 8% auto auto; width: 51%; height: 51%; border-top: 1.5px solid; border-right: 1.5px solid; }
 .button.primary, .nav-login { color: var(--accent-ink); background: var(--accent); }
 .button.primary:hover, .nav-login:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent), transparent 82%); }
 .button.outline, .icon-button { color: var(--ink); border-color: var(--line); background: var(--surface); }
@@ -222,7 +226,23 @@ h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
 .walkthrough .section-heading { margin-bottom: 0; padding-bottom: 32px; }
 .module { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 6vw, 85px); padding-block: clamp(43px, 7vw, 91px); border-top: 1px solid var(--line); }
 .module:nth-of-type(even) .module-copy { grid-column: 2; }
-.module:nth-of-type(even) .demo-board {
+.module:nth-of-type(even) .demo-board { grid-area: 1 / 1; }
+.module:last-child { padding-bottom: 0; }
+.module-label { margin-bottom: 9px; color: var(--accent); font-size: .81rem; font-weight: 800; }
+.module h3 { font-size: clamp(1.9rem, 3.4vw, 3.05rem); }
+.module-intro { color: var(--muted); margin: 13px 0 21px; max-width: 49ch; }
+.module-steps { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.module-step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; width: 100%; padding: 9px; border: 1px solid transparent; border-radius: 10px; background: transparent; text-align: left; transition: background .2s ease, border-color .2s ease; }
+.module-step:hover, .module-step[aria-pressed="true"] { background: var(--subtle); border-color: var(--line); }
+.step-number { display: grid; place-items: center; min-width: 25px; height: 25px; border-radius: 6px; color: var(--muted); background: var(--subtle); font-size: .73rem; font-weight: 800; }
+.module-step[aria-pressed="true"] .step-number { background: var(--accent); color: var(--accent-ink); }
+.module-step strong, .module-step small { display: block; line-height: 1.35; }
+.module-step strong { font-size: .92rem; }
+.module-step small { margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.step-arrow { color: var(--accent); visibility: hidden; }
+.module-step[aria-pressed="true"] .step-arrow { visibility: visible; }
+
+.demo-board {
   min-width: 0;
   min-height: 405px;
   position: relative;
@@ -249,8 +269,8 @@ h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
   opacity: .31;
 }
 .demo-head, .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .72rem; font-weight: 750; }
-.demo-head span:first-child { font-weight: 800; }
-.demo-head span:last-child { padding: 4px 7px; background: #ffffff81; border-radius: 6px; }
+.demo-head { justify-content: end; }
+.demo-head span { padding: 4px 7px; background: #ffffff81; border-radius: 6px; }
 .demo-app { min-width: 0; overflow: hidden; border: 1px solid #fff; background: #fdfbff; border-radius: 15px; box-shadow: 0 16px 40px color-mix(in srgb, var(--board-ink), transparent 79%); color: #2a2139; }
 .demo-app-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 13px; border-bottom: 1px solid #e9e0f2; }
 .demo-logo { display: flex; align-items: center; gap: 6px; color: #3c2859; font-weight: 800; font-size: .75rem; }
