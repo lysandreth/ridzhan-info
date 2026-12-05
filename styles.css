@@ -420,6 +420,10 @@ dialog label { display: grid; gap: 4px; font-size: .82rem; font-weight: 690; }
 
 @media (max-width: 590px) {
   .wrap { width: calc(100% - 32px); }
+  .nav-row { gap: 8px; }
+  .site-header .brand { gap: 6px; font-size: 1.08rem; }
+  .nav-actions { gap: 5px; }
+  .nav-actions .button { padding-inline: 9px; font-size: .76rem; white-space: nowrap; }
   .hero { gap: 28px; padding-block: 47px 30px; }
   .hero h1 { font-size: clamp(2.65rem, 9.2vw, 3.6rem); }
   .hero .actions { margin-top: 19px; }
@@ -459,10 +463,9 @@ dialog label { display: grid; gap: 4px; font-size: .82rem; font-weight: 690; }
 }
 
 @media (max-width: 370px) {
-  .nav-row { gap: 8px; }
-  .brand { gap: 4px; font-size: 1.05rem; }
-  .nav-actions { gap: 5px; }
-  .nav-actions .button { padding-inline: 7px; }
+  .site-header .brand img { width: 31px; height: 31px; }
+  .site-header .brand small { display: none; }
+  .nav-actions .button { padding-inline: 7px; font-size: .72rem; }
   .icon-button { width: 35px; }
 }
 
