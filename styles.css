@@ -83,10 +83,11 @@ h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
 .nav-actions { gap: 9px; }
 .button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: .7em; min-height: 49px; padding: 10px 19px; border: 1px solid transparent; border-radius: 12px; font-size: .91rem; font-weight: 730; text-align: center; line-height: 1.2; transition: background .16s, color .16s, border-color .16s, box-shadow .16s; }
 .button.small { min-height: 39px; padding-inline: 13px; font-size: .81rem; }
-.arrow-ne { display: inline-block; position: relative; flex: none; inline-size: .85em; block-size: .85em; vertical-align: -.06em; }
-.arrow-ne::before, .arrow-ne::after { content: ""; position: absolute; }
-.arrow-ne::before { top: 46%; left: 6%; width: 89%; height: 1.5px; background: currentColor; transform: rotate(-45deg); }
-.arrow-ne::after { inset: 8% 8% auto auto; width: 51%; height: 51%; border-top: 1.5px solid; border-right: 1.5px solid; }
+.icon-defs { position: absolute; overflow: hidden; pointer-events: none; }
+.ui-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.13em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.float-icon .ui-icon, .journey-icon .ui-icon, .feature-icon .ui-icon, .record-mark .ui-icon { width: 66%; height: 66%; }
+.icon-label { display: inline-flex; align-items: center; gap: 4px; }
+.pin-dots { width: 2.6em; height: 1.4em; fill: currentColor; stroke: none; }
 .button.primary, .nav-login { color: var(--accent-ink); background: var(--accent); }
 .button.primary:hover, .nav-login:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent), transparent 82%); }
 .button.outline, .icon-button { color: var(--ink); border-color: var(--line); background: var(--surface); }

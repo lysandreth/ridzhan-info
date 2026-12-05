@@ -9,7 +9,7 @@ const menu = $('.menu');
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
-  $('span', menu).textContent = open ? '×' : '☰';
+  $('use', menu).setAttribute('href', open ? '#icon-close' : '#icon-menu');
   navigation.classList.toggle('open', open);
 }
 
@@ -34,7 +34,7 @@ function updateThemeControl() {
   const label = dark ? 'Kun rejimiga o‘tish' : 'Tun rejimiga o‘tish';
   themeButton.setAttribute('aria-label', label);
   themeButton.title = label;
-  $('span', themeButton).textContent = dark ? '☀' : '☾';
+  $('use', themeButton).setAttribute('href', dark ? '#icon-sun' : '#icon-moon');
   themeColor.content = dark ? '#17131e' : '#f8f7fc';
 }
 
