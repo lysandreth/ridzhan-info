@@ -35,7 +35,7 @@ function updateThemeControl() {
   themeButton.setAttribute('aria-label', label);
   themeButton.title = label;
   $('span', themeButton).textContent = dark ? '☀' : '☾';
-  themeColor.content = dark ? '#17131e' : '#f7f5ef';
+  themeColor.content = dark ? '#17131e' : '#f8f7fc';
 }
 
 updateThemeControl();
@@ -49,24 +49,49 @@ themeButton.addEventListener('click', () => {
   updateThemeControl();
 });
 
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  findAll('[data-reveal]').forEach((element) => reveal.observe(element));
+}
+
 for (const module of findAll('.module')) {
   const steps = findAll('.module-step', module);
   const records = findAll('.demo-record', module);
   const progress = findAll('.demo-track i', module);
-  const contextSteps = findAll('.mini-flow span', module);
+  const contextGroups = findAll('.mini-flow, .sample-kanban', module);
   const count = $('.step-count', module);
   const nextButton = $('.demo-next', module);
-  let current = 0;
+  let current = -1;
+  let transition;
 
   function chooseStep(index) {
+    if (index === current) return;
+    const shouldAnimate = current !== -1 && motion.matches;
     current = index;
     steps.forEach((step, position) => step.setAttribute('aria-pressed', String(position === index)));
     records.forEach((record, position) => { record.hidden = position !== index; });
     progress.forEach((point, position) => point.classList.toggle('on', position <= index));
-    contextSteps.forEach((step, position) => step.classList.toggle('active', position === index));
+    for (const group of contextGroups) {
+      [...group.children].forEach((step, position) => step.classList.toggle('active', position === index));
+    }
     count.textContent = (index + 1) + ' / ' + steps.length;
     const nextLabel = index === steps.length - 1 ? 'Boshidan ko‘rish' : 'Keyingi qadam';
     nextButton.firstChild.textContent = nextLabel + ' ';
+    transition?.cancel();
+    if (shouldAnimate) {
+      transition = records[index].animate([
+        { opacity: 0.45, transform: 'translateY(7px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 250, easing: 'cubic-bezier(.2,.66,.29,1)' });
+    }
   }
 
   steps.forEach((step, index) => step.addEventListener('click', () => chooseStep(index)));

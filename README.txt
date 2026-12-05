@@ -9,10 +9,11 @@ styles.css — moslashuvchan dizayn, tun/kun mavzusi va interaktiv bloklar uslub
 app.js — qadamlar bo‘yicha namoyish, menyu, savollar qidiruvi va tarif so‘rovi.
 config.js — tasdiqlangan tariflar va aloqa manzillarini o‘zgartirish joyi.
 ridzhan-logo.webp — Ridzhan logosi.
+media/ — Ridzhan uchun yaratilgan WebP tasvirlar va Manrope shrifti. Shrift litsenziyasi manrope-OFL.txt faylida.
 
 Demo namunalari CRM bazasiga ulanmaydi. Tarif so‘rovi matn tayyorlaydi.
 So‘rovni yuborish uchun foydalanuvchi Telegram’da xabar jo‘natadi.
 
 ridzhan.site Cloudflare’dagi ridzhan-public Worker orqali ishlaydi.
-Sahifa fayllari shu Worker’da .site domeni uchun uzatiladi.
+Sahifa va media fayllari shu Worker’da .site domeni uchun uzatiladi.
 Avvalgi Ridzhan Studio sahifasi production’da /studio manzilida ochiladi.

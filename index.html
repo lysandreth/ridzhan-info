@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f8f7fc">
   <meta name="description" content="Ridzhan CRM imkoniyatlarini misollarda ko‘ring: lidlar, o‘quvchilar, jadval, davomat, testlar, to‘lovlar va ustoz kabineti.">
   <meta property="og:title" content="Ridzhan CRM — O‘quv markazi boshqaruvi">
   <meta property="og:description" content="Birinchi murojaatdan oylik hisobotgacha. Ridzhan CRM qanday ishlashini bosqichma-bosqich ko‘ring.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ridzhan.site/media/crm-hero.webp">
   <meta property="og:url" content="https://ridzhan.site/">
   <link rel="canonical" href="https://ridzhan.site/">
   <link rel="icon" href="./ridzhan-logo.webp" type="image/webp">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <script>(function(){try{var t=localStorage.getItem('ridzhan-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}})()</script>
   <script defer src="./config.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
   <title>Ridzhan CRM — O‘quv markazi boshqaruvi</title>
 </head>
 <body id="top">
@@ -34,40 +35,35 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> O‘quv markazlari uchun CRM</p>
-        <h1 id="hero-title">O‘quv markazingiz <em>bir tizimda<span>.</span></em></h1>
-        <p class="lede">Birinchi murojaatdan oylik hisobotgacha. O‘quvchilar, guruhlar, davomat va to‘lovlarni Ridzhan CRM’da boshqaring.</p>
-        <div class="actions">
-          <a class="button primary" href="#experience">Qanday ishlashini ko‘rish <span aria-hidden="true">↓</span></a>
-          <a class="button outline" href="#features">Imkoniyatlar</a>
-        </div>
-        <div class="hero-notes"><span>O‘zbekcha interfeys</span><span>Administrator, menejer va ustoz uchun</span></div>
-      </div>
-      <div class="hero-visual" id="demo" aria-label="Ridzhan CRM bosh sahifasining namunasi">
-        <div class="visual-top"><span><i></i> CRM ichida</span><span>Namunaviy ma’lumotlar</span></div>
-        <div class="dashboard">
-          <div class="dashboard-bar"><div class="dash-brand"><img src="./ridzhan-logo.webp" width="21" height="21" alt=""> Ridzhan CRM</div><span class="dash-date">Dekabr 2026</span></div>
-          <div class="dashboard-layout">
-            <div class="dashboard-side" aria-hidden="true"><span class="on">⊞</span><span>♙</span><span>▦</span><span>▤</span><span>⚙</span></div>
-            <div class="dashboard-main">
-              <div class="dashboard-title"><b>Markaz ko‘rsatkichlari</b><span class="pill green">Faol</span></div>
-              <div class="dashboard-stats">
-                <div><span>O‘quvchilar</span><strong>248</strong></div>
-                <div><span>Guruhlar</span><strong>24</strong></div>
-                <div><span>Yangi lidlar</span><strong>38</strong></div>
-              </div>
-              <div class="dashboard-chart">
-                <div><b>Yangi o‘quvchilar</b><span>So‘nggi 7 hafta</span></div>
-                <div class="bars" aria-hidden="true"><i style="--height:28%"></i><i style="--height:47%"></i><i style="--height:40%"></i><i style="--height:61%"></i><i style="--height:53%"></i><i style="--height:76%"></i><i style="--height:91%"></i></div>
-                <div class="chart-axis" aria-hidden="true"><span>1-hafta</span><span>4-hafta</span><span>7-hafta</span></div>
-              </div>
-              <div class="dashboard-row"><div class="row-avatar">B1</div><div><b>English B1</b><small>101-xona · Dilnoza Karimova</small></div><span class="pill lilac">15:00</span></div>
-            </div>
+    <section class="hero-shell" aria-labelledby="hero-title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> O‘quv markazlari uchun CRM</p>
+          <h1 id="hero-title">Markazingizni <em>bir joydan</em> boshqaring.</h1>
+          <p class="lede">Murojaatlar, darslar va to‘lovlarni Ridzhan CRM’da yuriting. Jamoangiz har kuni kerakli ma’lumotni o‘z kabinetidan ko‘radi.</p>
+          <div class="actions">
+            <a class="button hero-action" href="#experience">Interaktiv demoni ko‘rish <span aria-hidden="true">↗</span></a>
+            <a class="button hero-secondary" href="#features">Imkoniyatlar <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="visual-bottom"><span class="indicator">✓</span><div><b>To‘lov qayd etildi</b><small>Bugungi to‘lovlar jurnalida</small></div><strong>+500 000 so‘m</strong></div>
+        <figure class="hero-visual" id="demo">
+          <img class="hero-image" src="./media/crm-hero.webp" width="1200" height="900" alt="O‘quv markazi uchun CRM dasturining noutbuk va telefondagi namoyishi" fetchpriority="high">
+          <figcaption>Ridzhan CRM · Interfeys namoyishi</figcaption>
+          <a class="hero-float hero-float-course" href="#schedule">
+            <span class="float-icon" aria-hidden="true">▦</span>
+            <span><small>Bugungi dars</small><b>English B1</b></span><time>15:00</time>
+          </a>
+          <a class="hero-float hero-float-payment" href="#finance">
+            <span class="float-icon" aria-hidden="true">✓</span>
+            <span><small>To‘lov qayd etildi</small><b>500 000 so‘m</b></span>
+          </a>
+        </figure>
+      </div>
+      <div class="wrap hero-journey" aria-label="Markazdagi ish jarayoni">
+        <a href="#lids"><span class="journey-icon" aria-hidden="true">↪</span><span><b>Qabul</b><small>Birinchi murojaat</small></span><span class="journey-arrow" aria-hidden="true">↗</span></a>
+        <a href="#schedule"><span class="journey-icon" aria-hidden="true">▦</span><span><b>Ta’lim</b><small>Guruhlar va darslar</small></span><span class="journey-arrow" aria-hidden="true">↗</span></a>
+        <a href="#finance"><span class="journey-icon" aria-hidden="true">▤</span><span><b>Moliya</b><small>To‘lovlar va qarzlar</small></span><span class="journey-arrow" aria-hidden="true">↗</span></a>
+        <a href="#analytics"><span class="journey-icon" aria-hidden="true">▥</span><span><b>Hisobot</b><small>Markaz ko‘rsatkichlari</small></span><span class="journey-arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -77,7 +73,29 @@
       </nav></div>
     </div>
 
-    <section class="wrap section" id="features" aria-labelledby="features-title">
+    <section class="wrap section showcase" aria-labelledby="showcase-title">
+      <div class="section-heading showcase-heading" data-reveal>
+        <h2 id="showcase-title">Qabuldan hisobotgacha bir tizimda ishlang</h2>
+      </div>
+      <div class="story-grid">
+        <article class="story-card story-photo" data-reveal>
+          <div class="story-visual">
+            <img src="./media/crm-classroom.webp" width="900" height="675" alt="Til markazida o‘qituvchi va katta yoshli o‘quvchilar darsda" loading="lazy" decoding="async">
+            <div class="story-overlay"><span class="float-icon" aria-hidden="true">✓</span><div><b>Davomat qayd etildi</b><small>English B1 · 12 / 14 nafar</small></div></div>
+          </div>
+          <div class="story-caption"><h3>Darslar va davomat</h3><p>Guruh jadvali, baholar va davomatni ustoz kabinetidan yuriting.</p><a href="#journal">Jurnalni ko‘rish <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="story-card story-photo" data-reveal>
+          <div class="story-visual">
+            <img src="./media/crm-finance.webp" width="900" height="675" alt="O‘quv markazi menejeri planshetda to‘lovlar hisobotini ko‘ryapti" loading="lazy" decoding="async">
+            <div class="story-overlay"><span class="float-icon payment" aria-hidden="true">✓</span><div><b>+500 000 so‘m</b><small>English B1 · Dekabr to‘lovi</small></div></div>
+          </div>
+          <div class="story-caption"><h3>To‘lovlar va qarzdorlik</h3><p>Qabul qilingan to‘lovlar va qolgan qarzni o‘quvchi profilidan tekshiring.</p><a href="#finance">Moliyani ko‘rish <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section directory" id="features" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">CRM imkoniyatlari</h2><p>Kerakli bo‘limni tanlang va u kundalik ishda qanday qo‘llanishini ko‘ring.</p></div>
       <div class="feature-grid">
         <a class="feature-card" href="#lids"><span class="feature-icon violet" aria-hidden="true">↪</span><b>Lidlar</b><span class="feature-arrow" aria-hidden="true">↗</span></a>
@@ -97,11 +115,11 @@
 
     <section class="walkthrough" id="experience" aria-labelledby="experience-title">
       <div class="wrap section">
-        <div class="section-heading"><h2 id="experience-title">CRM qanday ishlaydi?</h2><p>Har bir imkoniyatni misolda ko‘ring. Bosqichni bosganingizda yonidagi namuna yangilanadi.</p></div>
+        <div class="section-heading walkthrough-heading" data-reveal><h2 id="experience-title">CRM ichida qanday ishlanadi?</h2><p>Qadamni tanlang va o‘zgarishni namoyishda ko‘ring. Barcha ism, summa va ko‘rsatkichlar namunaviy.</p></div>
 
       <article class="module" id="lids" aria-labelledby="lids-title">
-        <div class="module-copy">
-          <p class="module-label"><span>01</span> Lidlar</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Lidlar</p>
           <h3 id="lids-title">Har bir murojaatning keyingi qadami aniq.</h3>
           <p class="module-intro">Kursga qiziqqan odamning ma’lumotini yozib oling va o‘quvchiga aylanguncha jarayonni kuzating.</p>
           <ol class="module-steps">
@@ -110,12 +128,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="lids-demo"><span class="step-number">3</span><span><strong>O‘quvchi sifatida qo‘shing</strong><small>Qabul yakunlangach, o‘quvchini ro‘yxatdan o‘tkazing va guruhga biriktiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board violet" id="lids-demo">
-          <div class="demo-head"><span>Lidlar</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board violet" id="lids-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Qabul jarayoni</b><div class="sample-kanban"><div><b>Yangi</b><span>Madina A.</span><small>Ingliz tili</small><span>Aziz K.</span></div><div><b>Sinov darsi</b><span>Sabina N.</span><small>Chorshanba</small></div><div><b>Qabul qilindi</b><span>Kamola R.</span><small>English A2</small></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Lidlar</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">↪</span><div><strong>Yangi murojaat</strong><small>Madina A. · Ingliz tili · Telefon</small></div></div>
                 <span class="record-state">Yangi</span>
@@ -137,8 +155,8 @@
       </article>
 
       <article class="module" id="students" aria-labelledby="students-title">
-        <div class="module-copy">
-          <p class="module-label"><span>02</span> O‘quvchilar</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">O‘quvchilar</p>
           <h3 id="students-title">O‘quvchining tarixi bitta profilda.</h3>
           <p class="module-intro">Guruh, ta’lim holati, davomat va to‘lovga oid ma’lumotlarni o‘quvchi kartasidan toping.</p>
           <ol class="module-steps">
@@ -147,12 +165,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="students-demo"><span class="step-number">3</span><span><strong>To‘lov tarixini ko‘ring</strong><small>O‘quvchi hisobidagi oldingi to‘lovlar va joriy qoldiqni solishtiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board blue" id="students-demo">
-          <div class="demo-head"><span>O‘quvchilar</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board blue" id="students-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">O‘quvchilar ro‘yxati</b><div class="sample-search">⌕ &nbsp; Ism bo‘yicha qidiruv <span>Guruh ▾</span></div><div class="sample-ledger"><div class="sample-caption">O‘quvchi / Guruh</div><div><span>Madina Aliyeva</span><b>English B1</b></div><div><span>Aziz Komilov</span><b>Matematika 02</b></div><div><span>Sabina Nazarova</span><b>Koreys tili A1</b></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">O‘quvchilar</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">♙</span><div><strong>Madina Aliyeva</strong><small>English B1 · Dilnoza Karimova</small></div></div>
                 <span class="record-state">Faol</span>
@@ -165,7 +183,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">♙</span><div><strong>To‘lov tarixi</strong><small>Oxirgi to‘lov · 500 000 so‘m</small></div></div>
                 <span class="record-state">Qoldiq 0 so‘m</span>
               </div>
-              <div class="mini-table"><div><span><i class="sample-avatar">AK</i> Aziz Komilov</span><small>Matematika 02</small></div><div><span><i class="sample-avatar">SN</i> Sabina Nazarova</span><small>Koreys tili A1</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -174,8 +191,8 @@
       </article>
 
       <article class="module" id="groups" aria-labelledby="groups-title">
-        <div class="module-copy">
-          <p class="module-label"><span>03</span> Guruhlar</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Guruhlar</p>
           <h3 id="groups-title">Yangi guruhni ketma-ket sozlang.</h3>
           <p class="module-intro">Kurs, ustoz, xona va jadvalni to‘rt bosqichli shaklda bog‘lang. Tayyor guruhga o‘quvchilarni qo‘shing.</p>
           <ol class="module-steps">
@@ -185,12 +202,12 @@
             <li><button type="button" class="module-step" data-step="4" aria-pressed="false" aria-controls="groups-demo"><span class="step-number">4</span><span><strong>Yakuniy tekshiruv</strong><small>Tanlangan ma’lumotlarni ko‘rib chiqing, guruhni yarating va mos o‘quvchilarni biriktiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board peach" id="groups-demo">
-          <div class="demo-head"><span>Guruhlar</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board peach" id="groups-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Yangi guruh</b><div class="sample-group"><span>Kurs<b>Ingliz tili</b></span><span>Daraja<b>B1</b></span><span>O‘qituvchi<b>Dilnoza K.</b></span><span>Xona<b>101-xona</b></span></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Guruhlar</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">⊞</span><div><strong>English B1</strong><small>Dilnoza Karimova · Ingliz tili</small></div></div>
                 <span class="record-state">1-bosqich</span>
@@ -216,8 +233,8 @@
       </article>
 
       <article class="module" id="schedule" aria-labelledby="schedule-title">
-        <div class="module-copy">
-          <p class="module-label"><span>04</span> Xonalar va jadval</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Xonalar va jadval</p>
           <h3 id="schedule-title">Qaysi xonada qachon dars bor?</h3>
           <p class="module-intro">Dars vaqti, guruh, ustoz va xonani bir ko‘rinishda solishtirib, guruhga mos vaqtni toping.</p>
           <ol class="module-steps">
@@ -226,12 +243,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="schedule-demo"><span class="step-number">3</span><span><strong>Dars tafsilotini oching</strong><small>Darsga belgilangan ustoz, guruh va xona ma’lumotlarini birga tekshiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board mint" id="schedule-demo">
-          <div class="demo-head"><span>Xonalar va jadval</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board mint" id="schedule-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Haftalik jadval</b><div class="sample-calendar"><span>Du</span><span>Se</span><span>Chor</span><span>Pa</span><span>Ju</span><b>English B1</b><b>Matematika</b><b>English B1</b><b>Koreys tili</b><b>English B1</b><small>15:00</small><small>09:00</small><small>15:00</small><small>11:00</small><small>15:00</small></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Xonalar va jadval</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▦</span><div><strong>Dushanba jadvali</strong><small>09:00 · 11:00 · 15:00</small></div></div>
                 <span class="record-state">3 ta dars</span>
@@ -244,7 +261,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▦</span><div><strong>English B1</strong><small>101-xona · Dilnoza Karimova</small></div></div>
                 <span class="record-state">15:00</span>
               </div>
-              <div class="mini-table"><div><span><time>09:00</time> Matematika 02</span><small>102-xona</small></div><div><span><time>11:00</time> Koreys tili A1</span><small>103-xona</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -253,8 +269,8 @@
       </article>
 
       <article class="module" id="journal" aria-labelledby="journal-title">
-        <div class="module-copy">
-          <p class="module-label"><span>05</span> Aqlli jurnal</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Aqlli jurnal</p>
           <h3 id="journal-title">Davomat va baholar dars jurnalida.</h3>
           <p class="module-intro">Guruh jurnalida dars kuni bo‘yicha o‘quvchilarning davomatini belgilang, baholarni kiriting va tarixni ko‘ring.</p>
           <ol class="module-steps">
@@ -263,12 +279,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="journal-demo"><span class="step-number">3</span><span><strong>Bahoni kiriting</strong><small>Darsdagi natijani jurnalga yozing va oldingi darslar bilan solishtiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board violet" id="journal-demo">
-          <div class="demo-head"><span>Aqlli jurnal</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board violet" id="journal-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">English B1 jurnali</b><div class="sample-ledger"><div class="sample-caption">O‘quvchi / Davomat</div><div><span>Madina A.</span><b>✓ Keldi</b></div><div><span>Sabina N.</span><b>✓ Keldi</b></div><div><span>Aziz K.</span><b>— Kelmadi</b></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Aqlli jurnal</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">✓</span><div><strong>English B1 jurnali</strong><small>Dushanba · 15:00 · 14 o‘quvchi</small></div></div>
                 <span class="record-state">Dars ochildi</span>
@@ -281,7 +297,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">✓</span><div><strong>Madina A.</strong><small>Ingliz tili · Og‘zaki mashq</small></div></div>
                 <span class="record-state">9 ball</span>
               </div>
-              <div class="mini-table"><div><span>Madina A.</span><small class="green-text">✓ Keldi</small></div><div><span>Aziz K.</span><small class="warm-text">— Kelmadi</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -290,8 +305,8 @@
       </article>
 
       <article class="module" id="assessment" aria-labelledby="assessment-title">
-        <div class="module-copy">
-          <p class="module-label"><span>06</span> Testlar va reyting</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Testlar va reyting</p>
           <h3 id="assessment-title">Ballar orqali o‘sishni kuzating.</h3>
           <p class="module-intro">Test natijalarini bir joyda ko‘ring. O‘quvchining ballari va guruhdagi natijalar yordamida keyingi darsni rejalang.</p>
           <ol class="module-steps">
@@ -300,12 +315,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="assessment-demo"><span class="step-number">3</span><span><strong>Reytingni oching</strong><small>Ballar asosida shakllangan guruhdagi o‘rinlarni ko‘ring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board blue" id="assessment-demo">
-          <div class="demo-head"><span>Testlar va reyting</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board blue" id="assessment-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Unit 4 · Guruh natijalari</b><div class="sample-podium"><span><i>2</i><b>Madina A.</b><small>18 ball</small></span><span><i>1</i><b>Sabina N.</b><small>19 ball</small></span><span><i>3</i><b>Aziz K.</b><small>17 ball</small></span></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Testlar va reyting</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">◈</span><div><strong>English B1 · Unit 4</strong><small>14 nafar ishtirokchi · 20 ta savol</small></div></div>
                 <span class="record-state">Natijalar</span>
@@ -318,7 +333,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">◈</span><div><strong>English B1 reytingi</strong><small>Madina A. · 18/20 ball</small></div></div>
                 <span class="record-state">2-o‘rin</span>
               </div>
-              <div class="mini-table"><div><span><i class="sample-avatar">1</i> Sabina N.</span><small>19 / 20 ball</small></div><div><span><i class="sample-avatar">2</i> Madina A.</span><small>18 / 20 ball</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -327,8 +341,8 @@
       </article>
 
       <article class="module" id="finance" aria-labelledby="finance-title">
-        <div class="module-copy">
-          <p class="module-label"><span>07</span> To‘lovlar va qarzlar</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">To‘lovlar va qarzlar</p>
           <h3 id="finance-title">Kim qancha to‘lagani ko‘rinib turadi.</h3>
           <p class="module-intro">Hisoblangan summa, qabul qilingan to‘lov va qolgan qarzdorlikni bitta moliya bo‘limida kuzating.</p>
           <ol class="module-steps">
@@ -337,12 +351,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="finance-demo"><span class="step-number">3</span><span><strong>Qoldiqni tekshiring</strong><small>Navbatdagi to‘lovdan so‘ng qarzdorlik va balansni qayta ko‘ring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board mint" id="finance-demo">
-          <div class="demo-head"><span>To‘lovlar va qarzlar</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board mint" id="finance-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Dekabr to‘lovlari</b><div class="sample-finance"><div><small>Hisoblangan to‘lov</small><b>500 000 so‘m</b></div><div><small>O‘quvchi</small><b>Madina A.</b></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">To‘lovlar va qarzlar</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▤</span><div><strong>Dekabr uchun hisob</strong><small>Madina A. · English B1</small></div></div>
                 <span class="record-state">500 000 so‘m</span>
@@ -355,7 +369,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▤</span><div><strong>Hisob yopildi</strong><small>Jami 500 000 so‘m to‘landi</small></div></div>
                 <span class="record-state">Qoldiq 0 so‘m</span>
               </div>
-              <div class="mini-balance"><span>Hisoblangan <b>500 000 so‘m</b></span><span>Davr <b>Dekabr</b></span></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -364,8 +377,8 @@
       </article>
 
       <article class="module" id="team" aria-labelledby="team-title">
-        <div class="module-copy">
-          <p class="module-label"><span>08</span> Xodimlar va ish haqi</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Xodimlar va ish haqi</p>
           <h3 id="team-title">Ustozning darslari va hisob-kitobi.</h3>
           <p class="module-intro">Jamoa a’zolarining ma’lumotlarini tartibga keltiring. O‘qituvchi bo‘yicha biriktirilgan guruhlar va ish haqi hisobini ko‘ring.</p>
           <ol class="module-steps">
@@ -374,12 +387,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="team-demo"><span class="step-number">3</span><span><strong>Ish haqi hisobini tekshiring</strong><small>Tanlangan davrda hisoblangan summa va to‘lov yozuvlarini solishtiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board peach" id="team-demo">
-          <div class="demo-head"><span>Xodimlar va ish haqi</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board peach" id="team-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">O‘qituvchi profili</b><div class="sample-profile"><span>DK</span><div><b>Dilnoza Karimova</b><small>Ingliz tili o‘qituvchisi · 3 ta guruh</small></div></div><div class="sample-ledger"><div class="sample-caption">Guruh / Dars kuni</div><div><span>English A2</span><b>Du · Chor · Ju</b></div><div><span>English B2</span><b>Se · Pa · Sha</b></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Xodimlar va ish haqi</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">◎</span><div><strong>Dilnoza Karimova</strong><small>Ingliz tili o‘qituvchisi</small></div></div>
                 <span class="record-state">Faol</span>
@@ -392,7 +405,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">◎</span><div><strong>Dekabr hisobi</strong><small>3 200 000 so‘m hisoblandi</small></div></div>
                 <span class="record-state">Joriy davr</span>
               </div>
-              <div class="mini-table"><div><span>English A2</span><small>Du · Chor · Ju</small></div><div><span>English B2</span><small>Se · Pa · Sha</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -401,8 +413,8 @@
       </article>
 
       <article class="module" id="analytics" aria-labelledby="analytics-title">
-        <div class="module-copy">
-          <p class="module-label"><span>09</span> Hisobotlar</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Hisobotlar</p>
           <h3 id="analytics-title">Markaz holatini raqamlarda ko‘ring.</h3>
           <p class="module-intro">O‘quvchilar, lidlar, guruhlar va moliyaviy ko‘rsatkichlarni hisobotlarda ko‘rib chiqing.</p>
           <ol class="module-steps">
@@ -411,12 +423,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="analytics-demo"><span class="step-number">3</span><span><strong>Natijalarni solishtiring</strong><small>Guruhlar faolligi va moliya ko‘rsatkichlarini birga tekshiring.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board violet" id="analytics-demo">
-          <div class="demo-head"><span>Hisobotlar</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board violet" id="analytics-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Yangi o‘quvchilar · Dekabr</b><div class="sample-chart" style="--columns:8"><div><i style="--bar:34%"></i><i style="--bar:56%"></i><i style="--bar:50%"></i><i style="--bar:77%"></i><i style="--bar:61%"></i><i style="--bar:82%"></i><i style="--bar:72%"></i><i style="--bar:95%"></i></div><span>07.12</span><span>14.12</span><span>21.12</span><span>28.12</span></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Hisobotlar</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▥</span><div><strong>O‘quvchilar hisoboti</strong><small>Faol o‘quvchilar</small></div></div>
                 <span class="record-state">248 nafar</span>
@@ -429,7 +441,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▥</span><div><strong>Dekabr ko‘rsatkichlari</strong><small>24 faol guruh · 38 yangi lid</small></div></div>
                 <span class="record-state">Hisobot</span>
               </div>
-              <div class="mini-bars" aria-hidden="true"><i style="--height:34%"></i><i style="--height:47%"></i><i style="--height:42%"></i><i style="--height:60%"></i><i style="--height:75%"></i><i style="--height:66%"></i><i style="--height:92%"></i></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -438,8 +449,8 @@
       </article>
 
       <article class="module" id="teachers" aria-labelledby="teachers-title">
-        <div class="module-copy">
-          <p class="module-label"><span>10</span> Ustoz kabineti</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Ustoz kabineti</p>
           <h3 id="teachers-title">Ustoz dars jadvali va jurnalni ochadi.</h3>
           <p class="module-intro">Ustozlar uchun alohida kabinetda kunlik darslar, biriktirilgan guruhlar va jurnalga o‘tish joyi bor.</p>
           <ol class="module-steps">
@@ -448,12 +459,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="teachers-demo"><span class="step-number">3</span><span><strong>Darsni qayd qiling</strong><small>Guruh jurnalidan davomat va darsdagi baholarni belgilang.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board blue" id="teachers-demo">
-          <div class="demo-head"><span>Ustoz kabineti</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board blue" id="teachers-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Ustozning bugungi darslari</b><div class="sample-ledger"><div class="sample-caption">Vaqt / Guruh</div><div><span>09:00 · 102-xona</span><b>English A2</b></div><div><span>15:00 · 101-xona</span><b>English B1</b></div><div><span>17:00 · 103-xona</span><b>English B2</b></div></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Ustoz kabineti</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▣</span><div><strong>Ustoz kabineti</strong><small>Dilnoza Karimova</small></div></div>
                 <span class="record-state">Ustoz</span>
@@ -466,7 +477,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">▣</span><div><strong>Dars jurnali</strong><small>English B1 · Bugungi dars</small></div></div>
                 <span class="record-state">Davomat</span>
               </div>
-              <div class="mini-balance"><span>Bugungi darslar <b>3 ta</b></span><span>Keyingi dars <b>15:00</b></span></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -475,8 +485,8 @@
       </article>
 
       <article class="module" id="telegram" aria-labelledby="telegram-title">
-        <div class="module-copy">
-          <p class="module-label"><span>11</span> Telegram</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Telegram</p>
           <h3 id="telegram-title">O‘quvchi bot orqali ma’lumot ko‘radi.</h3>
           <p class="module-intro">Telegram bot ulangan markazlarda o‘quvchilar o‘zlariga tegishli o‘quv ma’lumotlarini Telegram orqali ko‘rishlari mumkin.</p>
           <ol class="module-steps">
@@ -485,12 +495,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="telegram-demo"><span class="step-number">3</span><span><strong>Kerakli bo‘limni tanlang</strong><small>Markazingizda mavjud bo‘limlardan jadval yoki to‘lov ma’lumotini oching.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board mint" id="telegram-demo">
-          <div class="demo-head"><span>Telegram</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board mint" id="telegram-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">O‘quvchi boti</b><div class="sample-chat"><p>Assalomu alaykum, Madina!</p><p>Mening jadvalim</p><p>Keyingi dars: English B1<br>Chorshanba, 15:00 · 101-xona</p></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Telegram</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">➤</span><div><strong>Markaz boti</strong><small>Telegram orqali ochiladi</small></div></div>
                 <span class="record-state">Boshlash</span>
@@ -503,7 +513,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">➤</span><div><strong>Keyingi dars</strong><small>English B1 · Chorshanba, 15:00</small></div></div>
                 <span class="record-state">101-xona</span>
               </div>
-              <div class="mini-flow"><span>Jadval</span><span>To‘lovlar</span><span>Profil</span></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -512,8 +521,8 @@
       </article>
 
       <article class="module" id="access" aria-labelledby="access-title">
-        <div class="module-copy">
-          <p class="module-label"><span>12</span> Rollar va kirish</p>
+        <div class="module-copy" data-reveal>
+          <p class="module-label">Rollar va kirish</p>
           <h3 id="access-title">Har kimga o‘z vazifasiga mos ruxsat.</h3>
           <p class="module-intro">Administrator, menejer va o‘qituvchilar ishini rollar orqali boshqaring. Kirilgan qurilmalarni seanslar ro‘yxatidan tekshiring.</p>
           <ol class="module-steps">
@@ -522,12 +531,12 @@
             <li><button type="button" class="module-step" data-step="3" aria-pressed="false" aria-controls="access-demo"><span class="step-number">3</span><span><strong>Faol seanslarni ko‘ring</strong><small>Hisobga ulangan qurilmalarni tekshiring va kerakli seansni yoping.</small></span><span class="step-arrow" aria-hidden="true">→</span></button></li>
           </ol>
         </div>
-        <div class="demo-board peach" id="access-demo">
-          <div class="demo-head"><span>Rollar va kirish</span><span>Interaktiv namuna</span></div>
+        <div class="demo-board peach" id="access-demo" data-reveal>
+          <div class="demo-head"><span>Ridzhan CRM</span><span>Interaktiv namuna</span></div>
           <div class="demo-app">
             <div class="demo-app-header"><span class="demo-logo"><img src="./ridzhan-logo.webp" width="23" height="23" alt="" loading="lazy"> Ridzhan CRM</span><span class="demo-menu" aria-hidden="true">···</span></div>
+            <div class="sample-screen"><b class="sample-heading">Ulangan qurilmalar</b><div class="sample-ledger"><div class="sample-caption">Qurilma / Seans</div><div><span>Mac · Chrome</span><b>Joriy seans</b></div><div><span>iPhone · Safari</span><b>Faol</b></div></div><div class="sample-access">● ● ● ● <span>PIN tasdiqlangan</span></div></div>
             <div class="demo-records" aria-live="polite">
-              <p class="demo-section-label">Rollar va kirish</p>
               <div class="demo-record" data-record="1">
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">⚿</span><div><strong>Dilnoza Karimova</strong><small>Guruhlar · Jadval · Jurnal</small></div></div>
                 <span class="record-state">O‘qituvchi</span>
@@ -540,7 +549,6 @@
                 <div class="record-identity"><span class="record-mark" aria-hidden="true">⚿</span><div><strong>Faol seanslar</strong><small>Joriy brauzer va boshqa qurilmalar</small></div></div>
                 <span class="record-state">Boshqarish</span>
               </div>
-              <div class="mini-table"><div><span>Mac · Chrome</span><small class="green-text">Joriy seans</small></div><div><span>iPhone · Safari</span><small>Faol</small></div></div>
             </div>
             <div class="demo-track" aria-hidden="true"><i class=on></i><i></i><i></i></div>
           </div>
@@ -561,7 +569,7 @@
       </div>
     </section>
 
-    <section class="section wrap" id="start" aria-labelledby="start-title">
+    <section class="section wrap" id="start" data-reveal aria-labelledby="start-title">
       <div class="section-heading"><h2 id="start-title">Ridzhan CRM’ni qanday boshlash kerak?</h2><p>Markazni sozlashdan birinchi darsni jurnalga kiritishgacha.</p></div>
       <ol class="start-grid">
         <li><b>Jamoa va markazni sozlang</b><p>Markaz ma’lumotlarini kiriting, xodimlarni qo‘shing va ularga kerakli rollarni bering.</p></li>
@@ -595,7 +603,7 @@
       </div>
     </section>
 
-    <section class="wrap closing" id="contact" aria-labelledby="contact-title">
+    <section class="wrap closing" id="contact" data-reveal aria-labelledby="contact-title">
       <div class="closing-panel"><div><p class="eyebrow"><span></span> Bog‘lanish</p><h2 id="contact-title">CRM’ni markazingizda sinab ko‘ring.</h2><p>Markazingiz haqida yozing va CRM’ni qanday ulashni kelishib oling.</p></div>
         <div class="actions"><a class="button primary" data-contact="telegram" href="https://t.me/tharih" target="_blank" rel="noopener noreferrer">Telegram’da yozish <span aria-hidden="true">↗</span></a><a class="button outline" href="https://aschool.ridzhan.uz/">CRM’ga kirish <span aria-hidden="true">↗</span></a></div></div>
     </section>
