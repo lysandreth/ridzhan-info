@@ -5,6 +5,24 @@ const findAll = (selector, context = document) => [...context.querySelectorAll(s
 
 const navigation = $('#navigation');
 const menu = $('.menu');
+const header = $('.site-header');
+const heroShell = $('.hero-shell');
+let headerFrame = 0;
+
+function updateHeaderContrast() {
+  headerFrame = 0;
+  const onHero = heroShell.getBoundingClientRect().bottom > header.clientHeight / 2;
+  header.toggleAttribute('data-on-hero', onHero);
+}
+
+function scheduleHeaderContrast() {
+  if (!headerFrame) headerFrame = requestAnimationFrame(updateHeaderContrast);
+}
+
+updateHeaderContrast();
+window.addEventListener('scroll', scheduleHeaderContrast, { passive: true });
+window.addEventListener('resize', scheduleHeaderContrast);
+window.addEventListener('pageshow', scheduleHeaderContrast);
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
