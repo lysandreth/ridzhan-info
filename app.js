@@ -216,11 +216,11 @@ $('#year').textContent = new Date().getFullYear();
 
 const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
 
-function glassDisplacement(width, height, radius, strength) {
+function glassDisplacement(width, height, radius, strength, lighting) {
   const halfWidth = width / 2;
   const halfHeight = height / 2;
   const corner = Math.min(radius, halfWidth, halfHeight);
-  const bevel = Math.min(14, corner);
+  const bevel = Math.min(17, corner);
   const offsets = new Float32Array(width * height * 2);
   if (!bevel) return offsets;
 
@@ -236,9 +236,19 @@ function glassDisplacement(width, height, radius, strength) {
       if (!length || fromRim < 0 || fromRim >= bevel) continue;
 
       const index = (y * width + x) * 2;
-      const amount = -strength * (1 - fromRim / bevel) ** 1.65;
-      offsets[index] = Math.sign(dx) * edgeX / length * amount;
-      offsets[index + 1] = Math.sign(dy) * edgeY / length * amount;
+      const normalX = Math.sign(dx) * edgeX / length;
+      const normalY = Math.sign(dy) * edgeY / length;
+      const curve = 1 - fromRim / bevel;
+      const amount = -strength * curve ** 1.35;
+      offsets[index] = normalX * amount;
+      offsets[index + 1] = normalY * amount;
+      if (lighting) {
+        const key = Math.max(0, -.58 * normalX - .81 * normalY) ** 4;
+        const bounce = Math.max(0, .71 * normalX + .71 * normalY) ** 6;
+        const band = Math.exp(-((fromRim - 4) ** 2) / 18);
+        lighting[index] = curve * curve * (.07 + .09 * bounce);
+        lighting[index + 1] = band * (key * (.29 - .17 * x / width) + bounce * .14 * x / width);
+      }
     }
   }
   return offsets;
@@ -297,6 +307,7 @@ function startGlassOptics() {
     surface.prepend(lens);
 
     let offsets;
+    let lighting;
     let lastRadius;
     let frame = 0;
     function draw() {
@@ -311,7 +322,8 @@ function startGlassOptics() {
         lens.width = width;
         lens.height = height;
         lastRadius = radius;
-        offsets = glassDisplacement(width, height, radius, strength);
+        lighting = new Float32Array(width * height * 2);
+        offsets = glassDisplacement(width, height, radius, strength, lighting);
       }
 
       // Repaint the same object-fit crop before sampling it through the curved edge.
@@ -346,9 +358,14 @@ function startGlassOptics() {
           const base = (Math.round(y + dy + inset) * sourceWidth + Math.round(x + dx + inset)) * 4;
           const outer = (Math.round(y + dy * 1.08 + inset) * sourceWidth + Math.round(x + dx * 1.08 + inset)) * 4;
           const inner = (Math.round(y + dy * .92 + inset) * sourceWidth + Math.round(x + dx * .92 + inset)) * 4;
-          result.data[pixel * 4] = source[outer + 3] ? source[outer] : source[base];
-          result.data[pixel * 4 + 1] = source[base + 1];
-          result.data[pixel * 4 + 2] = source[inner + 3] ? source[inner + 2] : source[base + 2];
+          const red = source[outer + 3] ? source[outer] : source[base];
+          const blue = source[inner + 3] ? source[inner + 2] : source[base + 2];
+          const reflection = lighting[pixel * 2 + 1];
+          const transmission = .49 - lighting[pixel * 2];
+          const tint = 1 - reflection - transmission;
+          result.data[pixel * 4] = red * transmission + 29 * tint + 255 * reflection;
+          result.data[pixel * 4 + 1] = source[base + 1] * transmission + 15 * tint + 243 * reflection;
+          result.data[pixel * 4 + 2] = blue * transmission + 45 * tint + 255 * reflection;
           result.data[pixel * 4 + 3] = source[base + 3];
         }
       }
