@@ -6,24 +6,6 @@ const findAll = (selector, context = document) => [...context.querySelectorAll(s
 const navigation = $('#navigation');
 const menu = $('.menu');
 const header = $('.site-header');
-const heroShell = $('.hero-shell');
-let headerFrame = 0;
-
-function updateHeaderContrast() {
-  headerFrame = 0;
-  const onHero = heroShell.getBoundingClientRect().bottom > header.clientHeight / 2;
-  header.toggleAttribute('data-on-hero', onHero);
-}
-
-function scheduleHeaderContrast() {
-  if (!headerFrame) headerFrame = requestAnimationFrame(updateHeaderContrast);
-}
-
-updateHeaderContrast();
-window.addEventListener('scroll', scheduleHeaderContrast, { passive: true });
-window.addEventListener('resize', scheduleHeaderContrast);
-window.addEventListener('pageshow', scheduleHeaderContrast);
-
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
@@ -53,7 +35,7 @@ function updateThemeControl() {
   themeButton.setAttribute('aria-label', label);
   themeButton.title = label;
   $('use', themeButton).setAttribute('href', dark ? '#icon-sun' : '#icon-moon');
-  themeColor.content = dark ? '#17131e' : '#f8f7fc';
+  themeColor.content = dark ? '#111113' : '#ffffff';
 }
 
 updateThemeControl();
@@ -68,17 +50,6 @@ themeButton.addEventListener('click', () => {
 });
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-
-if ('IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('in-view');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.15 });
-  findAll('[data-reveal]').forEach((element) => reveal.observe(element));
-}
 
 for (const module of findAll('.module')) {
   const steps = findAll('.module-step', module);
@@ -214,192 +185,65 @@ $('#copy-request').addEventListener('click', async () => {
 
 $('#year').textContent = new Date().getFullYear();
 
-const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
-
-function glassDisplacement(width, height, radius, strength, lighting) {
-  const halfWidth = width / 2;
-  const halfHeight = height / 2;
-  const corner = Math.min(radius, halfWidth, halfHeight);
-  const bevel = Math.min(17, corner);
-  const offsets = new Float32Array(width * height * 2);
-  if (!bevel) return offsets;
-
-  // The normals of the rounded edge bend the image toward the center of the glass.
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      const dx = x + .5 - halfWidth;
-      const dy = y + .5 - halfHeight;
-      const edgeX = Math.max(Math.abs(dx) - halfWidth + corner, 0);
-      const edgeY = Math.max(Math.abs(dy) - halfHeight + corner, 0);
-      const length = Math.hypot(edgeX, edgeY);
-      const fromRim = corner - length;
-      if (!length || fromRim < 0 || fromRim >= bevel) continue;
-
-      const index = (y * width + x) * 2;
-      const normalX = Math.sign(dx) * edgeX / length;
-      const normalY = Math.sign(dy) * edgeY / length;
-      const curve = 1 - fromRim / bevel;
-      const amount = -strength * curve ** 1.35;
-      offsets[index] = normalX * amount;
-      offsets[index + 1] = normalY * amount;
-      if (lighting) {
-        const key = Math.max(0, -.58 * normalX - .81 * normalY) ** 4;
-        const bounce = Math.max(0, .71 * normalX + .71 * normalY) ** 6;
-        const band = Math.exp(-((fromRim - 4) ** 2) / 18);
-        lighting[index] = curve * curve * (.07 + .09 * bounce);
-        lighting[index + 1] = band * (key * (.29 - .17 * x / width) + bounce * .14 * x / width);
-      }
-    }
+// Section navigation and the product preview.
+const display = $('.display');
+let scheduled = false;
+function drawHeader() {
+  header.classList.toggle('scrolled', window.scrollY > 5);
+  const tilt = Math.max(0, 10 - window.scrollY / 43);
+  if (window.scrollY < 500 || display.style.getPropertyValue('--tilt') !== '0deg') {
+    display.style.setProperty('--tilt', tilt + 'deg');
   }
-  return offsets;
+  scheduled = false;
 }
-
-function startGlassOptics() {
-  const svgNamespace = 'http://www.w3.org/2000/svg';
-  const strength = 12;
-  const scratch = document.createElement('canvas');
-  const buffer = scratch.getContext('2d', { willReadFrequently: true });
-  if (!buffer || !('ResizeObserver' in window)) return;
-
-  function svgPart(tag, attributes) {
-    const element = document.createElementNS(svgNamespace, tag);
-    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-    return element;
-  }
-
-  function watchBackdrop(surface, index) {
-    const id = 'glass-optics-' + index;
-    const filter = svgPart('filter', { id, x: '0%', y: '0%', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
-    const map = svgPart('feImage', { x: 0, y: 0, preserveAspectRatio: 'none', result: 'bevel' });
-    filter.append(map, svgPart('feDisplacementMap', { in: 'SourceGraphic', in2: 'bevel', scale: 32, xChannelSelector: 'R', yChannelSelector: 'G' }));
-    $('.icon-defs').append(filter);
-
-    const observer = new ResizeObserver(() => {
-      const width = surface.offsetWidth;
-      const height = surface.offsetHeight;
-      if (!width || !height) return;
-      const radius = parseFloat(getComputedStyle(surface).borderTopLeftRadius);
-      const offsets = glassDisplacement(width, height, radius, strength);
-      scratch.width = width;
-      scratch.height = height;
-      const data = buffer.createImageData(width, height);
-      for (let pixel = 0; pixel < width * height; pixel += 1) {
-        data.data[pixel * 4] = 128 + offsets[pixel * 2] * 255 / 32;
-        data.data[pixel * 4 + 1] = 128 + offsets[pixel * 2 + 1] * 255 / 32;
-        data.data[pixel * 4 + 3] = 255;
-      }
-      buffer.putImageData(data, 0, 0);
-      map.setAttribute('width', width);
-      map.setAttribute('height', height);
-      map.setAttribute('href', scratch.toDataURL());
-      surface.style.setProperty('--glass-optics', 'url("#' + id + '")');
-    });
-    observer.observe(surface);
-  }
-
-  function watchPhoto(surface) {
-    const photo = $('img', surface.parentElement);
-    const lens = document.createElement('canvas');
-    lens.className = 'glass-photo-lens';
-    lens.setAttribute('aria-hidden', 'true');
-    const context = lens.getContext('2d');
-    if (!photo || !context) return;
-    surface.prepend(lens);
-
-    let offsets;
-    let lighting;
-    let lastRadius;
-    let frame = 0;
-    function draw() {
-      if (!photo.complete || !photo.naturalWidth || reducedTransparency.matches) return;
-      const bounds = lens.getBoundingClientRect();
-      const width = Math.round(bounds.width);
-      const height = Math.round(bounds.height);
-      if (!width || !height) return;
-
-      const radius = parseFloat(getComputedStyle(surface).borderTopLeftRadius);
-      if (!offsets || lens.width !== width || lens.height !== height || lastRadius !== radius) {
-        lens.width = width;
-        lens.height = height;
-        lastRadius = radius;
-        lighting = new Float32Array(width * height * 2);
-        offsets = glassDisplacement(width, height, radius, strength, lighting);
-      }
-
-      // Repaint the same object-fit crop before sampling it through the curved edge.
-      const rect = photo.getBoundingClientRect();
-      const style = getComputedStyle(photo);
-      const [positionX, positionY] = style.objectPosition.split(' ').map(value => parseFloat(value) / 100);
-      const scale = Math.max(rect.width / photo.naturalWidth, rect.height / photo.naturalHeight);
-      const photoWidth = photo.naturalWidth * scale;
-      const photoHeight = photo.naturalHeight * scale;
-      const inset = strength + 2;
-      const sourceWidth = width + inset * 2;
-      const sourceHeight = height + inset * 2;
-      scratch.width = sourceWidth;
-      scratch.height = sourceHeight;
-      const left = rect.left - bounds.left + inset;
-      const top = rect.top - bounds.top + inset;
-      buffer.beginPath();
-      if (buffer.roundRect) buffer.roundRect(left, top, rect.width, rect.height, parseFloat(style.borderTopLeftRadius));
-      else buffer.rect(left, top, rect.width, rect.height);
-      buffer.clip();
-      buffer.drawImage(photo,
-        left + (rect.width - photoWidth) * positionX,
-        top + (rect.height - photoHeight) * positionY, photoWidth, photoHeight);
-      const source = buffer.getImageData(0, 0, sourceWidth, sourceHeight).data;
-      const result = context.createImageData(width, height);
-
-      for (let y = 0; y < height; y += 1) {
-        for (let x = 0; x < width; x += 1) {
-          const pixel = y * width + x;
-          const dx = offsets[pixel * 2];
-          const dy = offsets[pixel * 2 + 1];
-          const base = (Math.round(y + dy + inset) * sourceWidth + Math.round(x + dx + inset)) * 4;
-          const outer = (Math.round(y + dy * 1.08 + inset) * sourceWidth + Math.round(x + dx * 1.08 + inset)) * 4;
-          const inner = (Math.round(y + dy * .92 + inset) * sourceWidth + Math.round(x + dx * .92 + inset)) * 4;
-          const red = source[outer + 3] ? source[outer] : source[base];
-          const blue = source[inner + 3] ? source[inner + 2] : source[base + 2];
-          const reflection = lighting[pixel * 2 + 1];
-          const transmission = .49 - lighting[pixel * 2];
-          const tint = 1 - reflection - transmission;
-          result.data[pixel * 4] = red * transmission + 29 * tint + 255 * reflection;
-          result.data[pixel * 4 + 1] = source[base + 1] * transmission + 15 * tint + 243 * reflection;
-          result.data[pixel * 4 + 2] = blue * transmission + 45 * tint + 255 * reflection;
-          result.data[pixel * 4 + 3] = source[base + 3];
-        }
-      }
-      context.putImageData(result, 0, 0);
-      surface.classList.add('has-photo-lens');
-    }
-
-    function finishTransition() {
-      cancelAnimationFrame(frame);
-      draw();
-    }
-
-    photo.addEventListener('load', draw);
-    photo.addEventListener('transitionrun', (event) => {
-      if (event.propertyName !== 'transform' || reducedTransparency.matches) return;
-      cancelAnimationFrame(frame);
-      function trackCrop() {
-        draw();
-        frame = requestAnimationFrame(trackCrop);
-      }
-      frame = requestAnimationFrame(trackCrop);
-    });
-    photo.addEventListener('transitionend', finishTransition);
-    photo.addEventListener('transitioncancel', finishTransition);
-    reducedTransparency.addEventListener('change', draw);
-    const observer = new ResizeObserver(draw);
-    observer.observe(photo);
-    observer.observe(surface);
-  }
-
-  if (CSS.supports('backdrop-filter', 'url("#glass-optics-0")')) {
-    findAll('.nav-row, .jump-inner, .hero-secondary').forEach(watchBackdrop);
-  }
-  findAll('.hero-float, .story-overlay').forEach(watchPhoto);
+drawHeader();
+window.addEventListener('scroll', () => {
+  if (!scheduled) requestAnimationFrame(drawHeader);
+  scheduled = true;
+}, {passive:true});
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) && navigation.classList.contains('open')) setMenu(false);
+});
+const rail = $('.rail');
+const [back, forward] = findAll('.controls button');
+function updateRail() {
+  back.disabled = rail.scrollLeft <= 1;
+  forward.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
 }
+function slide(direction) {
+  const [first, second] = rail.children;
+  rail.scrollBy({left:direction*(second.offsetLeft-first.offsetLeft),behavior:motion.matches?'smooth':'instant'});
+}
+back.addEventListener('click', () => slide(-1));
+forward.addEventListener('click', () => slide(1));
+rail.addEventListener('scroll', updateRail, {passive:true});
+window.addEventListener('resize', updateRail);
+updateRail();
 
-startGlassOptics();
+// Keep all twelve walkthroughs linkable, including old bookmarks.
+const modules = findAll('.module');
+const chooser = $('.chooser');
+const choices = findAll('a', chooser);
+function showModule(hash) {
+  const selected = modules.find(item => '#'+item.id === hash);
+  if (!selected) return false;
+  modules.forEach(item => item.hidden = item !== selected);
+  for (const link of choices) {
+    if (link.hash === hash) {
+      link.setAttribute('aria-current','true');
+      if (chooser.scrollWidth > chooser.clientWidth) {
+        chooser.scrollLeft += link.getBoundingClientRect().left - chooser.getBoundingClientRect().left - 10;
+      }
+    } else link.removeAttribute('aria-current');
+  }
+  return true;
+}
+showModule(location.hash) || showModule('#lids');
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey || event.defaultPrevented) return;
+  showModule(link.hash);
+});
+window.addEventListener('hashchange', () => {
+  if (showModule(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView();
+});
